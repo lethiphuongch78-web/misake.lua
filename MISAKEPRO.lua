@@ -5,12 +5,12 @@ type Hooks = {
     OnRejected: (Text: string) -> (),
 }
 
-local Directory = "https://raw.githubusercontent.com/lethiphuongch78-web/misake.lua/refs/heads/main/MISAKE.lua"
+local Directory = "https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/Games" -- Existing game-script source; replace with your own authorized repo when ready.
 
 local Config = {
-    Discord = "https://discord.gg/quantumonyx",
-    Folder = "MISAKE Hub",
-    KeyFile = "MISAKE Hub/Key.json",
+    Discord = "https://discord.gg/quantumonyx", -- Replace with your MISAKEPRO Discord invite.,
+    Folder = "MISAKEPRO",
+    KeyFile = "MISAKEPRO/Key.json",
     KeyLinks = {
         Lootlabs = "https://flowauth.net/reward/e4072a6b4b6a6852588eda32f85b4c24",
         Linkvertise = "https://flowauth.net/reward/e4072a6b4b6a6852588eda32f85b4c24",
@@ -37,7 +37,7 @@ local Config = {
 }
 
 local Logos = {
-    Quantum = "",
+    MISAKEPRO = "",
     Lootlabs = "rbxassetid://77966747286275",
     Linkvertise = "rbxassetid://95349302036454",
     ["Unlock premium"] = "rbxassetid://91060453625443",
@@ -62,16 +62,16 @@ local LuarmorMessages = {
 }
 
 local Theme = {
-    Base = Color3.fromRGB(7, 13, 24),
-    Deep = Color3.fromRGB(10, 29, 43),
-    Line = Color3.fromRGB(35, 68, 82),
-    Accent = Color3.fromRGB(0, 210, 190),
-    Text = Color3.fromRGB(235, 250, 250),
-    Soft = Color3.fromRGB(170, 211, 216),
-    Muted = Color3.fromRGB(112, 153, 163),
-    Pass = Color3.fromRGB(92, 240, 170),
-    Fail = Color3.fromRGB(255, 92, 72),
-    Warn = Color3.fromRGB(255, 196, 84),
+    Base = Color3.fromRGB(7, 12, 22),
+    Deep = Color3.fromRGB(12, 27, 43),
+    Line = Color3.fromRGB(30, 65, 82),
+    Accent = Color3.fromRGB(0, 210, 245),
+    Text = Color3.fromRGB(242, 250, 255),
+    Soft = Color3.fromRGB(185, 224, 238),
+    Muted = Color3.fromRGB(112, 153, 172),
+    Pass = Color3.fromRGB(74, 222, 160),
+    Fail = Color3.fromRGB(255, 100, 115),
+    Warn = Color3.fromRGB(255, 190, 80),
 }
 
 local Faces = {
@@ -165,7 +165,7 @@ function Launcher:Load(Url: string)
         local Loaded, Reply = pcall(function()
             loadstring(game:HttpGet(Url))()
         end)
-        if not Loaded then warn("[Quantum Onyx] " .. tostring(Reply)) end
+        if not Loaded then warn("[MISAKEPRO] " .. tostring(Reply)) end
     end)
 end
 
@@ -206,7 +206,7 @@ function Auth:LoadFlowAuth(Key: string): (boolean, string?, string?)
         Env.QuantumBoot = nil
         Finished = true
         if Closed and not Accepted then
-            warn("[Quantum Onyx] " .. tostring(Reply))
+            warn("[MISAKEPRO] " .. tostring(Reply))
             Notify("Script stopped", "It stopped while loading. Run it again.")
         end
     end)
@@ -218,7 +218,7 @@ function Auth:LoadFlowAuth(Key: string): (boolean, string?, string?)
     until Finished or Started or os.clock() - Began >= Config.FlowAuth.Timeout
     Closed = Accepted
     if Accepted then return true end
-    warn("[Quantum Onyx] " .. tostring(Reply))
+    warn("[MISAKEPRO] " .. tostring(Reply))
     return false, tostring(Reply):match("%[FlowAuthError:([%w_]+)%]") or "load_failed", (tostring(Reply):gsub("^.*%[FlowAuthError:[%w_]+%]%s*", ""))
 end
 
@@ -336,7 +336,7 @@ local Pill = {}
 
 function Pill:Build()
     self.Began = getgenv().QuantumBoot or os.clock()
-    self.Gui = New("ScreenGui", { Name = "QuantumPill", DisplayOrder = 998, ResetOnSpawn = false })
+    self.Gui = New("ScreenGui", { Name = "MISAKEPROPill", DisplayOrder = 998, ResetOnSpawn = false })
     self.Lit = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.35, 0.35), NumberSequenceKeypoint.new(1, 0.8) })
     self.Flow = New("UIGradient", { Transparency = self.Lit })
     self.Stroke = New("UIStroke", { Color = Theme.Accent, Thickness = 1.5 }, { self.Flow })
@@ -351,8 +351,17 @@ function Pill:Build()
         Parent = self.Gui,
     }, { New("UICorner", { CornerRadius = UDim.new(0, 10) }), New("UIGradient", { Color = ColorSequence.new(Theme.Base, Theme.Deep) }), self.Stroke })
     New("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Parent = self.Box }, { New("UICorner", { CornerRadius = UDim.new(0, 10) }), self.Halo })
-    New("ImageLabel", { BackgroundTransparency = 1, Image = Logos.Quantum, Position = UDim2.fromOffset(12, 9), ScaleType = Enum.ScaleType.Fit, Size = UDim2.fromOffset(40, 30), Parent = self.Box })
-    Label("M", UDim2.fromOffset(12, 7), UDim2.fromOffset(40, 34), 25, Theme.Accent, Faces.Menu, self.Box)
+    New("TextLabel", {
+        BackgroundTransparency = 1,
+        FontFace = Faces.Body,
+        Position = UDim2.fromOffset(8, 9),
+        Size = UDim2.fromOffset(48, 30),
+        Text = "MP",
+        TextColor3 = Theme.Accent,
+        TextSize = 20,
+        TextXAlignment = Enum.TextXAlignment.Center,
+        Parent = self.Box,
+    })
     self.Title = Label("", UDim2.fromOffset(62, 7), UDim2.new(1, -108, 0, 18), 16, Theme.Text, Faces.Body, self.Box)
     self.Detail = Label("", UDim2.fromOffset(62, 25), UDim2.new(1, -74, 0, 15), 13, Theme.Muted, Faces.Body, self.Box)
     self.Clock = Label("0s", UDim2.new(1, -52, 0, 7), UDim2.fromOffset(40, 18), 13, Theme.Soft, Faces.Body, self.Box)
@@ -406,11 +415,11 @@ function Pill:Track(Delay: number)
         task.wait(Delay)
         local Tracked = Launcher:Booting()
         while Launcher:Booting() and not Launcher:Ready() do
-            self:Show("Loading MISAKE", "This can take up to a minute", Theme.Accent)
+            self:Show("Loading MISAKEPRO", "This can take up to a minute", Theme.Accent)
             task.wait(0.5)
         end
         if Tracked and Launcher:Ready() and not Launcher.Failed then
-            self:Show("MISAKE is ready", "You can use it now", Theme.Pass, 1)
+            self:Show("MISAKEPRO is ready", "You can use it now", Theme.Pass, 1)
             task.wait(1.5)
         end
         self:Hide()
@@ -447,15 +456,16 @@ function Interface.new()
     self.Scale = New("UIScale", { Parent = self.Stage })
 
     self:BuildSlab()
-    self.Logo = New("ImageLabel", {
+    self.Logo = New("TextLabel", {
         AnchorPoint = Vector2.new(0.5, 0.5),
         BackgroundTransparency = 1,
-        Image = "",
-        ScaleType = Enum.ScaleType.Fit,
+        FontFace = Faces.Menu,
+        Text = "MISAKEPRO",
+        TextColor3 = Theme.Accent,
+        TextSize = 30,
+        TextXAlignment = Enum.TextXAlignment.Center,
         Parent = self.Stage,
     })
-    self.Wordmark = Label("MISAKE", UDim2.fromOffset(58, 108), UDim2.fromOffset(190, 42), 30, Theme.Accent, Faces.Menu, self.Stage)
-    self.Wordmark.TextXAlignment = Enum.TextXAlignment.Center
     self.Body = New("Frame", { BackgroundTransparency = 1, Size = UDim2.fromOffset(320, 282), Parent = self.Stage })
     self:BuildInput()
     self:BuildMenus()
@@ -487,9 +497,7 @@ function Interface:Fit()
     self.Body.Position = UDim2.fromOffset(Layout.Body.X, Layout.Body.Y)
     self.Footer.Position = UDim2.fromOffset(Layout.Footer.X, Layout.Footer.Y)
     self.Logo.Position = UDim2.fromOffset(Layout.Logo.X, Layout.Logo.Y)
-    self.Logo.Size = UDim2.fromOffset(Layout.LogoWidth, Layout.LogoWidth * 0.755)
-    self.Wordmark.Position = UDim2.fromOffset(Layout.Logo.X - 37, Layout.Logo.Y - 18)
-    self.Wordmark.Size = UDim2.fromOffset(Layout.LogoWidth + 20, 44)
+    self.Logo.Size = UDim2.fromOffset(Layout.LogoWidth + 34, 54)
 end
 
 function Interface:BuildSlab()
@@ -818,7 +826,7 @@ else
         end,
         OnUnlocked = function(_, _, Elapsed)
             Launcher.Closed = true
-            Pill:Show("Key verified", "Starting MISAKE", Theme.Pass, 1)
+            Pill:Show("Key verified", "Starting MISAKEPRO", Theme.Pass, 1)
             Pill:Track(1)
             Notify("Welcome back", `Signed in after {Elapsed}.`)
         end,
